@@ -22,20 +22,26 @@
   @keyframes bascule { 50% { transform:rotateX(-35deg); filter:brightness(.7); } }
   h1 { font-size:clamp(2rem, 6vw, 3.2rem); font-weight:700; margin-bottom:.75rem; }
   p { font-size:1.35rem; font-weight:500; line-height:1.5; color:#b9ccd8; max-width:32rem; margin:0 auto; }
+  #echiquier { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); aspect-ratio:1; border:6px solid #232a30; border-radius:6px; container-type:inline-size; box-shadow:0 18px 36px #0009; }
+  #echiquier div { display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden; line-height:1; font-size:9.5cqw; font-family:"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",sans-serif; background:#eadfc4; }
+  #echiquier .f { background:#8a6a4b; }
+  .B { color:#fff; text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000; }
+  .N { color:#111; }
 </style>
 </head>
 <body>
   <main>
     <div class="tableau" id="tableau" role="img" aria-label="Maintenance"></div>
+    <figure style="margin:0 auto 2rem;width:min(100%,26rem)">
+      <div id="echiquier" role="img" aria-label="Partie de l’Opéra rejouée coup par coup"></div>
+      <p id="coup" style="margin-top:.75rem;color:#ffd166;min-height:2.1rem"></p>
+      <figcaption style="font-size:1.1rem;color:#b9ccd8">La partie de l’Opéra, Paris, 1858<br>Paul Morphy (Blancs) contre le duc de Brunswick et le comte Isouard (Noirs)</figcaption>
+    </figure>
+
     <h1>Retour prévu très bientôt</h1>
     <p>Le site est en cours de maintenance. Repassez un peu plus tard.</p>
 
     <p style="margin-top:2rem">Pour patienter, essayez le <a href="https://lachouettebleu.github.io/coach-echecs/" style="color:#ffd166;font-weight:700;text-underline-offset:4px">Coach d’échecs</a><br>Vous pouvez aussi essayer <a href="https://lachouettebleu.github.io/Chessmaster/" style="color:#ffd166;font-weight:700;text-underline-offset:4px">ChessMasters</a></p>
-
-    <figure style="max-width:34rem;margin:3rem auto 0;border-top:1px solid #ffffff33;padding-top:1.5rem">
-      <blockquote><p style="color:#f4efe2;font-style:italic">« C’est à tort que les hommes se plaignent de la fuite du temps, en l’accusant d’être trop rapide, sans voir qu’il s’écoule à la bonne vitesse. »</p></blockquote>
-      <figcaption style="margin-top:.75rem;font-size:1.1rem;color:#b9ccd8">— Léonard de Vinci</figcaption>
-    </figure>
   </main>
 <script>
   const mot = "MAINTENANCE";
@@ -60,6 +66,42 @@
     });
   }
   if (!calme) { defiler(); setInterval(defiler, 9000); }
+</script>
+<script>
+  // Partie de l'Opéra : départ, arrivée, notation (le roque déplace aussi la tour)
+  const coups = "e2e4:e4 e7e5:e5 g1f3:Cf3 d7d6:d6 d2d4:d4 c8g4:Fg4 d4e5:dxe5 g4f3:Fxf3 d1f3:Dxf3 d6e5:dxe5 f1c4:Fc4 g8f6:Cf6 f3b3:Db3 d8e7:De7 b1c3:Cc3 c7c6:c6 c1g5:Fg5 b7b5:b5 c3b5:Cxb5 c6b5:cxb5 c4b5:Fxb5+ b8d7:Cbd7 e1c1:O-O-O a8d8:Td8 d1d7:Txd7 d8d7:Txd7 h1d1:Td1 e7e6:De6 b5d7:Fxd7+ f6d7:Cxd7 b3b8:Db8+ d7b8:Cxb8 d1d8:Td8#".split(" ");
+  const plateau = document.getElementById("echiquier");
+  const legende = document.getElementById("coup");
+  const idx = c => (8 - c[1]) * 8 + c.charCodeAt(0) - 97;
+  let pos, n;
+  function depart() {
+    const fond = "♜♞♝♛♚♝♞♜";
+    pos = Array(64).fill(null);
+    for (let i = 0; i < 8; i++) {
+      pos[i] = [fond[i], "N"]; pos[8 + i] = ["♟", "N"];
+      pos[48 + i] = ["♟", "B"]; pos[56 + i] = [fond[i], "B"];
+    }
+    n = 0;
+  }
+  function dessiner() {
+    plateau.innerHTML = pos.map((p, i) => {
+      const classes = ((Math.floor(i / 8) + i) % 2 ? "f" : "");
+      return `<div class="${classes}">${p ? `<span class="${p[1]}">${p[0]}\uFE0E</span>` : ""}</div>`;
+    }).join("");
+  }
+  function deplacer(a, b) { pos[idx(b)] = pos[idx(a)]; pos[idx(a)] = null; }
+  function jouer() {
+    if (n === coups.length) { depart(); dessiner(); legende.textContent = "La partie recommence"; return setTimeout(jouer, 3000); }
+    const [m, san] = coups[n].split(":");
+    const a = m.slice(0, 2), b = m.slice(2);
+    deplacer(a, b);
+    if (san === "O-O-O") deplacer("a1", "d1");
+    dessiner();
+    legende.textContent = Math.floor(n / 2) + 1 + (n % 2 ? "… " : ". ") + san;
+    n++;
+    setTimeout(jouer, n === coups.length ? 6000 : 3000);
+  }
+  depart(); dessiner(); setTimeout(jouer, 3000);
 </script>
 </body>
 </html>
