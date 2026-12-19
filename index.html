@@ -13,7 +13,7 @@ button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:v
 .bd,.eb{--bs:min(88vw,480px)}.bd{width:var(--bs);height:var(--bs);flex:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));box-sizing:content-box;border:2px solid var(--ln);overflow:hidden;user-select:none;touch-action:manipulation}
 .sq{position:relative;min-width:0;min-height:0;overflow:hidden;font-size:calc(var(--bs)/8*.78);line-height:1;cursor:pointer}.pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}.co{position:absolute;font:600 10px/1 system-ui;color:var(--co,#000a);pointer-events:none}.bdg{position:absolute;top:1px;right:1px;width:40%;height:40%;z-index:2;pointer-events:none}.bdg svg{width:100%;height:100%;filter:drop-shadow(0 1px 2px #0006)}.l{background:var(--lt)}.d{background:var(--dk)}
 .sel{outline:3px solid var(--ac);outline-offset:-3px}.lm{box-shadow:inset 0 0 0 100px var(--hl)}.hn{box-shadow:inset 0 0 0 100px #3b82f688}
-.pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}.pc.b{color:#111;text-shadow:0 0 1px #fff}.dot{position:absolute;top:37%;left:37%;width:26%;height:26%;border-radius:50%;background:#0005}
+.pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}.pc.b{color:#111;text-shadow:0 0 1px #fff}.dot{position:absolute;top:37%;left:37%;width:26%;height:26%;border-radius:50%;background:var(--dot,#0005)}
 .eb{width:24px;flex:none;height:calc(var(--bs) + 4px);background:#262626;border-radius:4px;position:relative;overflow:hidden}.eb i{transition:height .5s ease}.lb{position:absolute;left:0;right:0;text-align:center;font:700 10px/1 system-ui;padding:4px 0;pointer-events:none;z-index:2}.eb::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#9a9a9a;opacity:.7;pointer-events:none}#ef{position:absolute;left:0;right:0;bottom:0;background:#fff;height:50%}
 .bar{height:10px;border-radius:5px;background:var(--ln);margin:3px 0 9px}.bar i{display:block;height:100%;border-radius:5px;background:var(--ac)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}textarea{width:100%;min-height:130px}.msg{white-space:pre-wrap;margin:6px 0}.u{text-align:right;color:var(--ac)}
@@ -38,9 +38,29 @@ button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:v
 .pvb{display:flex;width:88px;margin:0 auto 4px;--bs:352px;border-radius:7px;overflow:hidden;border:1px solid var(--ln)}.pvb .sq{width:44px;height:44px;flex:none;cursor:pointer}
 .sub{display:block;margin:10px 0 4px}
 .sth{position:sticky;top:0;z-index:3;background:var(--bg);margin:-16px -16px 10px;padding:14px 16px 8px;border-radius:14px 14px 0 0}
-.stn{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.stn button{flex:1;white-space:nowrap;padding:7px 8px}
+.stn{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.stn button{flex:1 1 0;min-width:0;white-space:nowrap;padding:7px 3px;font-size:.84rem}
 .stf{position:sticky;bottom:0;z-index:3;background:var(--bg);margin:12px -16px -16px;padding:10px 16px;border-top:1px solid var(--ln);border-radius:0 0 14px 14px}
 .spn>h3:first-child{margin-top:0}
+.bd{background:var(--bdbg,transparent)}.pal,.pvb{background:var(--bdbg,transparent)}
+.dt{margin-top:12px}.dt summary{cursor:pointer;font-weight:600;padding:6px 0}
+@keyframes garg{0%,100%{box-shadow:0 0 0 1px #000,0 0 22px 3px #f2993a88,0 0 80px 20px #f2a24a30}50%{box-shadow:0 0 0 1px #000,0 0 34px 7px #f2993acc,0 0 120px 32px #f2a24a48}}
+@keyframes swp{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes rain{to{background-position:-40px 40px}}
+@keyframes scn{from{background-position:0 -20%,0 0}to{background-position:0 120%,0 0}}
+[data-bs="gargantua"] .bd{border:2px solid #f6b25a;border-radius:6px;box-shadow:0 0 0 1px #000,0 0 26px 4px #f2993a99,0 0 90px 24px #f2a24a40}
+[data-bs="gargantua"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#ffd9a026 50%,transparent 58%) 130% 0/250% 100% no-repeat}
+[data-bs="gargantua"] .eb{box-shadow:0 0 12px #f2993a66}
+[data-bs="terminal"] .bd{border:1px solid #19ff5a;border-radius:3px;box-shadow:0 0 0 1px #000,0 0 22px 2px #19ff5a77}[data-bs="terminal"] .eb{height:calc(var(--bs) + 2px)}
+[data-bs="terminal"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,#2dff6f1f 50%,transparent) 0 -20%/100% 30% no-repeat,repeating-linear-gradient(0deg,#0000 0 2px,#00ff4112 2px 3px)}
+[data-bs="grille"] .bd{border:2px solid #4de8ff;border-radius:3px;box-shadow:0 0 0 1px #000,0 0 24px 3px #4de8ff88}[data-bs="grille"] .eb{box-shadow:0 0 12px #4de8ff66}
+[data-bs="grille"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:linear-gradient(#4de8ff30 1px,transparent 1px),linear-gradient(90deg,#4de8ff30 1px,transparent 1px);background-size:12.5% 12.5%}
+[data-bs="dunes"] .bd{border:6px solid #b98550;border-radius:16px;box-shadow:0 10px 30px #8a5a2a66}[data-bs="dunes"] .eb{height:calc(var(--bs) + 12px);border-radius:10px}
+[data-bs="dunes"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(172deg,#ffffff14 0 2px,#0000 2px 14px)}
+[data-bs="pluie"] .bd{border:2px solid #ff3d9a;border-radius:4px;box-shadow:0 0 0 1px #000,0 0 22px 3px #ff3d9aa0,0 0 60px 14px #00e5ff30}[data-bs="pluie"] .eb{box-shadow:0 0 12px #ff3d9a66}
+[data-bs="pluie"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:linear-gradient(105deg,transparent 46%,#9fe8ff26 50%,transparent 54%);background-size:40px 40px}
+[data-bs="grimoire"] .bd{border:10px solid #6b4a1a;border-image:linear-gradient(135deg,#e0b84a,#6b4a1a 38%,#c9a23c 68%,#5a3a10) 1;box-shadow:0 10px 28px #0006}[data-bs="grimoire"] .eb{height:calc(var(--bs) + 20px)}
+[data-bs="grimoire"] .bd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 58%,#00000038)}
+@media (prefers-reduced-motion:no-preference){[data-bs="gargantua"] .bd{animation:garg 6s ease-in-out infinite}[data-bs="gargantua"] .bd::after{animation:swp 11s linear infinite}[data-bs="pluie"] .bd::after{animation:rain 1.1s linear infinite}[data-bs="terminal"] .bd::after{animation:scn 7s linear infinite}}
 </style></head><body><main>
 <div class="top"><h1>♞ Coach d’échecs</h1><div class="btns"><button id="upb" class="ib" type="button" title="Dernières mises à jour" aria-label="Dernières mises à jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="upn" class="nb" hidden></span></button><button id="stb" class="ib" type="button" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div><div id="pf" class="box" style="display:flex;gap:10px;align-items:center"></div><nav id="tabs"></nav>
 <section id="t-play"><div class="row"><div style="display:flex;gap:6px;flex:none"><div class="eb" title="Barre d’évaluation (Stockfish) : plus la partie blanche est grande, plus les Blancs sont mieux. +1,0 ≈ un pion d’avance ; M3 = mat en 3 coups ; au-delà de ±5 la barre est presque pleine."><i id="ef"></i><span id="el" class="lb"></span></div><div id="b1" class="bd"></div></div>
@@ -127,11 +147,12 @@ md.innerHTML=`<div class="ovc"><div class="sth"><div class="g"><h2 style="margin
 <h3>Elo de départ (mode classé)</h3><div class="btns">${[[800,"Débutant"],[1200,"Intermédiaire"],[1600,"Confirmé"],[2000,"Fort"]].map(([e,n])=>`<button data-e="${e}" ${played?"disabled":""}>${n} · ${e}</button>`).join("")}<input id="mpe" type="number" min="400" max="2800" step="50" value="${S.elo}" ${played?"disabled":""} style="width:90px"></div>${played?'<div class="mut">Elo figé : vous avez déjà joué en classé.</div>':'<div class="mut">Le coach s’adapte à cet Elo.</div>'}
 </div><div class="spn" data-sp="coach"${first?"":" hidden"}><h3>Votre coach</h3><div class="cg" id="mcg">${COACHES.map(c=>`<div class="cc${S.coach==c.id?" on":""}" data-c="${c.id}">${AV(c.id,52)}<div><b>${esc(c.nom)}</b></div><div class="mut" style="font-size:.78rem">${esc(c.sub)}</div></div>`).join("")}</div>
 <div class="box" id="mcd"></div><p class="mut" style="font-size:.8rem">Les coachs sont des personnages simulés par Claude, inspirés du style public de ces personnalités : ce ne sont pas leurs vraies paroles ni leurs vraies photos.</p>
-${first?"":`<h3>Coach IA</h3><div class="mut" style="margin-bottom:6px">La clé API et le modèle se règlent dans l’onglet Coach Claude.</div><button type="button" id="stc">Ouvrir l’onglet Coach Claude</button>`}</div>${first?"":`<div class="spn" data-sp="echiq" hidden><b class="sub" style="margin-top:0">Couleurs des cases</b><div class="cg" id="bpal">${PALS.map(p=>{const l=p[0]=="perso"?S.bt.c1:p[2],d=p[0]=="perso"?S.bt.c2:p[3];return`<div class="cc${S.bt.pal==p[0]?" on":""}" data-p="${p[0]}"><div class="pal"${l?` style="--lt:${l};--dk:${d}"`:""}><i class="l"></i><i class="d"></i><i class="d"></i><i class="l"></i></div><b>${p[1]}</b></div>`}).join("")}</div>
+${first?"":`<h3>Coach IA</h3><div class="mut" style="margin-bottom:6px">La clé API et le modèle se règlent dans l’onglet Coach Claude.</div><button type="button" id="stc">Ouvrir l’onglet Coach Claude</button>`}</div>${first?"":`<div class="spn" data-sp="echiq" hidden><b class="sub" style="margin-top:0">Thèmes cinéma</b><div class="mut" style="margin-bottom:6px">Ambiances inspirées de films : un clic règle d’un coup les cases, le style et les pièces.</div><div class="cg" id="bthm">${THEMES.map(t=>{const p=PALS.find(x=>x[0]==t.bt.pal);return`<div class="cc${t.bt.pal==S.bt.pal&&t.bt.bs==S.bt.bs&&t.bt.pcs==S.bt.pcs?" on":""}" data-t="${t.id}"><div class="pvb" data-pv="${t.bt.pcs}" style="--lt:${p[2]};--dk:${p[3]};${p[7]?"--bdbg:"+p[7]+";":""}box-shadow:${t.glow}"><div class="sq l"><span class="pc w">\u265E\uFE0E</span></div><div class="sq d"><span class="pc b">\u265E\uFE0E</span></div></div><b>${t.n}</b><div class="mut" style="font-size:.78rem">${t.d}</div></div>`}).join("")}</div>
+<details class="dt"><summary>Personnaliser en détail</summary><b class="sub">Couleurs des cases</b><div class="cg" id="bpal">${PALS.map(p=>{const l=p[0]=="perso"?S.bt.c1:p[2],d=p[0]=="perso"?S.bt.c2:p[3];return`<div class="cc${S.bt.pal==p[0]?" on":""}" data-p="${p[0]}"><div class="pal"${l?` style="--lt:${l};--dk:${d}${p[7]?";--bdbg:"+p[7]:""}"`:""}><i class="l"></i><i class="d"></i><i class="d"></i><i class="l"></i></div><b>${p[1]}</b></div>`}).join("")}</div>
 <div class="btns" id="cpw" style="margin-top:8px" ${S.bt.pal=="perso"?"":"hidden"}><label>Cases claires <input type="color" id="cp1" value="${S.bt.c1}"></label><label>Cases foncées <input type="color" id="cp2" value="${S.bt.c2}"></label></div>
 <b class="sub">Style de l’échiquier</b><div class="btns" id="bsty">${BSTY.map(o=>`<button type="button" data-bs="${o[0]}"${S.bt.bs==o[0]?' class="on"':""}>${o[1]}</button>`).join("")}</div>
 <b class="sub">Pièces</b><div class="cg" id="bpcs">${PCS.map(p=>`<div class="cc${S.bt.pcs==p.id?" on":""}" data-k="${p.id}"><div class="pvb" data-pv="${p.id}"><div class="sq l"><span class="pc w">\u265E\uFE0E</span></div><div class="sq d"><span class="pc b">\u265E\uFE0E</span></div></div><b>${p.n}</b></div>`).join("")}</div>
-<div class="btns" style="margin-top:8px"><button type="button" id="bre">Réinitialiser l’échiquier</button></div>
+</details><div class="btns" style="margin-top:8px"><button type="button" id="bre">Réinitialiser l’échiquier</button></div>
 </div><div class="spn" data-sp="app" hidden><b class="sub" style="margin-top:0">Thème</b><div class="btns" id="mth">${[["auto","Automatique"],["light","Clair"],["dark","Sombre"]].map(o=>`<button type="button" data-th="${o[0]}"${S.th==o[0]?' class="on"':""}>${o[1]}</button>`).join("")}</div><div class="mut">« Automatique » suit le réglage de votre appareil.</div></div>`}<div class="stf btns"><button id="mok" class="on">${first?"Commencer":"Enregistrer"}</button>${first?"":'<button id="mno">Annuler</button>'}</div></div>`;
 const q=x=>md.querySelector(x),desc=()=>{const c=COACHES.find(x=>x.id==S.coach);q("#mcd").innerHTML=`<b>${esc(c.nom)}</b><div class=mut>${esc(c.voix)}</div><div class="cb" style="margin-top:6px">${AV(c.id,30)}<i>« ${esc(c.hello)} »</i></div><div class="cb">${AV(c.id,30)}<i>« ${esc(c.cmt[2])} »</i></div>`};desc();
 q("#mpa").onclick=e=>{const t=e.target.closest("[data-i]");if(!t)return;S.img=t.dataset.i;q("#mpa").querySelectorAll(".cc").forEach(x=>x.classList.remove("on"));t.classList.add("on")};
@@ -139,7 +160,8 @@ q("#mpf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
 q("#mcg").onclick=e=>{const t=e.target.closest("[data-c]");if(!t)return;S.coach=t.dataset.c;q("#mcg").querySelectorAll(".cc").forEach(x=>x.classList.remove("on"));t.classList.add("on");desc()};
 md.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{S.elo=+b.dataset.e;q("#mpe").value=S.elo});q("#mpe").oninput=e=>{S.elo=Math.max(400,Math.min(2800,+e.target.value||1200))};
 q("#mok").onclick=()=>{const n=(q("#mpn").value||"").trim()||"Joueur";M.prof={name:n,img:S.img,coach:S.coach};if(!first){M.theme=S.th=="auto"?"":S.th;M.bt=Object.assign({},S.bt);applyTheme();applyBoard(M.bt)}if(!played)RK().elo=S.elo;M.pseudo=n;save();md.hidden=true;P.ce=RK().elo+Math.floor(Math.random()*101)-50;refreshAll();say(CO().hello)};
-if(!first){q("#mno").onclick=()=>{applyBoard(M.bt);md.hidden=true};const mk=(c,a,v)=>q(c).querySelectorAll("["+a+"]").forEach(x=>x.classList.toggle("on",x.getAttribute(a)==v)),ab=()=>applyBoard(S.bt);
+if(!first){q("#mno").onclick=()=>{applyBoard(M.bt);md.hidden=true};const mk=(c,a,v)=>q(c).querySelectorAll("["+a+"]").forEach(x=>x.classList.toggle("on",x.getAttribute(a)==v)),ab=()=>{applyBoard(S.bt);tm()},tm=()=>q("#bthm").querySelectorAll("[data-t]").forEach(x=>{const t=THEMES.find(y=>y.id==x.dataset.t).bt;x.classList.toggle("on",t.pal==S.bt.pal&&t.bs==S.bt.bs&&t.pcs==S.bt.pcs)});
+q("#bthm").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;Object.assign(S.bt,THEMES.find(x=>x.id==t.dataset.t).bt);mk("#bpal","data-p",S.bt.pal);mk("#bsty","data-bs",S.bt.bs);mk("#bpcs","data-k",S.bt.pcs);q("#cpw").hidden=true;ab()};
 q("#stn").onclick=e=>{const b=e.target.closest("[data-sp]");if(!b)return;md.querySelectorAll(".spn").forEach(x=>{x.hidden=x.dataset.sp!=b.dataset.sp});mk("#stn","data-sp",b.dataset.sp)};q("#stx").onclick=()=>{applyBoard(M.bt);md.hidden=true};
 q("#bpal").onclick=e=>{const t=e.target.closest("[data-p]");if(!t)return;S.bt.pal=t.dataset.p;mk("#bpal","data-p",S.bt.pal);q("#cpw").hidden=S.bt.pal!="perso";ab()};
 const cpv=()=>{q("[data-p=perso] .pal").style.cssText="--lt:"+S.bt.c1+";--dk:"+S.bt.c2;ab()};
@@ -161,8 +183,14 @@ const PALS=[["cl","Classique"],
 ["ardoise","Ardoise","#8d98ab","#46506a","#fffb"],["minuit","Minuit","#3b4468","#181c33","#fffb"],["encre","Encre","#f2f2f2","#7a7a7a"],
 ["marbre","Marbre","linear-gradient(135deg,#f7f7f4,#dcdcd5 55%,#efeee9)","linear-gradient(135deg,#8793a0,#4d5866 55%,#6f7b88)","#0009"],
 ["aurore","Aurore","linear-gradient(135deg,#ecfff7,#cdf1ff)","linear-gradient(135deg,#2fb5a0,#5a7be8)","#0009"],
+["cosmos","Cosmos","linear-gradient(135deg,#dfe4ee,#aab3c4 60%,#c8cfdb)","transparent","#8a97b3","#f2a24a77","#f2a24acc","radial-gradient(70% 55% at 78% 22%,#f2a24a1a,#0000),radial-gradient(1.8px 1.8px at 6% 12%,#fff,#0000),radial-gradient(1.5px 1.5px at 17% 71%,#fffc,#0000),radial-gradient(1.5px 1.5px at 29% 38%,#fff9,#0000),radial-gradient(2px 2px at 41% 87%,#fff,#0000),radial-gradient(1.5px 1.5px at 53% 19%,#fffb,#0000),radial-gradient(1.8px 1.8px at 64% 55%,#fff,#0000),radial-gradient(1.5px 1.5px at 77% 80%,#fffc,#0000),radial-gradient(1.5px 1.5px at 88% 41%,#fff9,#0000),radial-gradient(2.2px 2.2px at 94% 93%,#fff,#0000),radial-gradient(1.5px 1.5px at 35% 6%,#fffb,#0000),radial-gradient(1.5px 1.5px at 8% 48%,#fff8,#0000),radial-gradient(1.5px 1.5px at 59% 69%,#fff9,#0000),linear-gradient(135deg,#070a13,#0f1628)"],
+["code","Code vert","#0b2a13","#020a04","#35ff7aa0","#00ff4a55","#35ff7a99"],
+["grille","Grille lumineuse","#0a1b27","#03070c","#4de8ffaa","#ff8a1a66","#4de8ff99"],
+["arrakis","Arrakis","linear-gradient(135deg,#f3d49b,#e3b979)","linear-gradient(135deg,#cb8c4c,#a96a30)","#5a3a1fb8","#2a7bd8b3","#3a2210aa"],
+["pluie","Pluie néon","#1c2b3b","#0d141f","#7fe9ffaa","#ff3d9a55","#ff3d9a99"],
+["parchemin","Parchemin","linear-gradient(135deg,#f0e0b6,#dcc691)","linear-gradient(135deg,#706e6a,#4b4946)","#a8966cdd","#d4a73a88","#2a1a0aaa"],
 ["perso","Sur mesure"]];
-const BSTY=[["std","▦ Classique"],["rond","◐ Arrondi"],["bois","🪵 Cadre bois"],["mosaique","🔳 Mosaïque"],["neon","✨ Néon"],["epure","◻ Épuré"]];
+const BSTY=[["std","▦ Classique"],["rond","◐ Arrondi"],["bois","🪵 Cadre bois"],["mosaique","🔳 Mosaïque"],["neon","✨ Néon"],["epure","◻ Épuré"],["gargantua","🕳 Gargantua"],["terminal","⌨ Terminal"],["grille","▦ Grille lumineuse"],["dunes","🏜 Dunes"],["pluie","🌧 Pluie néon"],["grimoire","📜 Grimoire"]];
 const ol=c=>`0 0 1px ${c},1px 1px 0 ${c},-1px -1px 0 ${c},1px -1px 0 ${c},-1px 1px 0 ${c}`;
 const PCS=[
 {id:"cl",n:"Classique",r:[]},
@@ -173,12 +201,27 @@ const PCS=[
 {id:"jetons",n:"Jetons",r:[[".pc","font-size:.72em;isolation:isolate"],[".pc::before","content:'';position:absolute;top:7%;left:7%;width:86%;height:86%;box-sizing:border-box;border-radius:50%;z-index:-1;box-shadow:0 2px 4px #0006"],
 [".pc.w","color:#3b2f22;text-shadow:none"],[".pc.w::before","background:radial-gradient(circle at 35% 30%,#fffdf5,#e6dabd);border:2px solid #9a8760"],
 [".pc.b","color:#f3ead4;text-shadow:none"],[".pc.b::before","background:radial-gradient(circle at 35% 30%,#5a5a5a,#161616);border:2px solid #000"]]},
-{id:"encre",n:"Encre",r:[[".pc.w","color:#fff;text-shadow:none;-webkit-text-stroke:1.3px #111"],[".pc.b","color:#111;text-shadow:none"]]}];
+{id:"encre",n:"Encre",r:[[".pc.w","color:#fff;text-shadow:none;-webkit-text-stroke:1.3px #111"],[".pc.b","color:#111;text-shadow:none"]]},
+{id:"endurance",n:"Endurance",r:[[".pc.w","color:#eaf1fb;text-shadow:"+ol("#0b1220")+",0 0 8px #8fb8ff88"],[".pc.b","color:#ffb347;text-shadow:"+ol("#3a1800")+",0 0 9px #ff8a1a,0 0 2px #ffd9a0"]]},
+{id:"code",n:"Code vert",r:[[".pc.w","color:#c9ffd7;text-shadow:"+ol("#003b12")+",0 0 8px #35ff7a"],[".pc.b","color:#17c24d;text-shadow:"+ol("#001a07")+",0 0 7px #00ff4d"]]},
+{id:"cyclo",n:"Cyan & orange",r:[[".pc.w","color:#8ff6ff;text-shadow:"+ol("#00323a")+",0 0 8px #00e5ff"],[".pc.b","color:#ffa63d;text-shadow:"+ol("#3a1a00")+",0 0 8px #ff7a00"]]},
+{id:"fremen",n:"Fremen",r:[[".pc.w","color:#f6e8c8;text-shadow:"+ol("#6a4521")],[".pc.b","color:#1f5aa0;text-shadow:"+ol("#e3efff")]]},
+{id:"replicant",n:"Réplicants",r:[[".pc.w","color:#ffd1ec;text-shadow:"+ol("#4a0a33")+",0 0 8px #ff3d9a"],[".pc.b","color:#6ff2ff;text-shadow:"+ol("#002a33")+",0 0 8px #00e5ff"]]},
+{id:"maisons",n:"Deux maisons",r:[[".pc.w","color:#c8232c;text-shadow:"+ol("#f0c24b")],[".pc.b","color:#1c7a4b;text-shadow:"+ol("#e3eae6")]]}];
+const THEMES=[
+{id:"interstellar",n:"Interstellar",d:"Ciel étoilé et anneau de Gargantua",glow:"0 0 16px #f2993a99",bt:{pal:"cosmos",bs:"gargantua",pcs:"endurance"}},
+{id:"matrix",n:"Matrix",d:"Pluie de code vert",glow:"0 0 12px #19ff5a88",bt:{pal:"code",bs:"terminal",pcs:"code"}},
+{id:"tron",n:"Tron",d:"Grille lumineuse cyan et orange",glow:"0 0 12px #4de8ff99",bt:{pal:"grille",bs:"grille",pcs:"cyclo"}},
+{id:"dune",n:"Dune",d:"Sable d’Arrakis et Fremen",glow:"0 4px 12px #8a5a2a66",bt:{pal:"arrakis",bs:"dunes",pcs:"fremen"}},
+{id:"bladerunner",n:"Blade Runner",d:"Néons sous la pluie",glow:"0 0 14px #ff3d9a99",bt:{pal:"pluie",bs:"pluie",pcs:"replicant"}},
+{id:"hp",n:"Harry Potter",d:"Rouge et or contre vert et argent",glow:"0 3px 10px #0005",bt:{pal:"parchemin",bs:"grimoire",pcs:"maisons"}}];
+
 (()=>{const st=document.createElement("style");st.textContent=PCS.map(p=>p.r.map(([sx,d])=>`[data-pcs="${p.id}"] .bd ${sx},.pvb[data-pv="${p.id}"] ${sx}{${d}}`).join("\n")).join("\n");document.head.appendChild(st)})();
 const lumi=h=>{const n=parseInt(String(h).slice(1),16)||0;return(n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114};
 function applyBoard(b){b=Object.assign({},BT0,b||{});const r=document.documentElement,st=r.style,p=PALS.find(x=>x[0]==b.pal)||PALS[0];
 r.dataset.pcs=b.pcs;r.dataset.bs=b.bs;let l=p[2],d=p[3],co=p[4];if(b.pal=="perso"){l=b.c1;d=b.c2;co=lumi(b.c1)+lumi(b.c2)<250?"#fffb":"#000a"}
-if(l){st.setProperty("--lt",l);st.setProperty("--dk",d);if(co)st.setProperty("--co",co);else st.removeProperty("--co")}else for(const k of["--lt","--dk","--co"])st.removeProperty(k)}
+const v=l?[["--lt",l],["--dk",d],["--co",co],["--hl",p[5]],["--dot",p[6]],["--bdbg",p[7]]]:[["--lt"],["--dk"],["--co"],["--hl"],["--dot"],["--bdbg"]];
+for(const[k,x]of v){if(x)st.setProperty(k,x);else st.removeProperty(k)}}
 applyBoard(M.bt);
 /* ---------- Échiquier ---------- */
 function mkBoard(el,cb){const B={g:new Chess(),sel:null,flip:false,last:null,hint:null,lock:false,arr:[],hl:new Map(),_f:""};
@@ -594,6 +637,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&CL){clearT
 
 /* ---------- Cloche des mises à jour + bouton échiquier d’analyse ---------- */
 const UPD=[
+{id:13,d:"2026-12-18",t:"Thèmes cinéma pour l’échiquier",x:"Nouveau dans Paramètres › Échiquier : six ambiances inspirées de films — Interstellar (ciel étoilé, anneau de Gargantua, pièces Endurance), Matrix, Tron, Dune, Blade Runner et Harry Potter. Un clic règle les cases, le style et les pièces ; vous pouvez ensuite tout ajuster dans « Personnaliser en détail »."},
 {id:12,d:"2026-12-18",t:"Paramètres mieux rangés",x:"La fenêtre est organisée en quatre onglets (Profil, Coach, Échiquier, Apparence), avec Enregistrer toujours visible. Les paramètres s’ouvrent uniquement avec la roue ⚙️ : la carte pseudo/Elo n’est plus cliquable."},
 {id:11,d:"2026-12-18",t:"Échiquier 100 % personnalisable",x:"Dans les paramètres : 14 palettes de cases (Forêt, Sakura, Minuit, Marbre, Aurore…, ou vos propres couleurs), 6 styles d’échiquier (arrondi, cadre bois, mosaïque, néon, épuré) et 7 jeux de pièces (ivoire & ébène, argent & or, néon, feu & glace, jetons, encre)."},
 {id:10,d:"2026-12-18",t:"Thème clair / sombre au choix",x:"Dans les paramètres, choisissez Automatique, Clair ou Sombre."},
