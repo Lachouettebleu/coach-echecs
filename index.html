@@ -77,6 +77,33 @@ button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:v
 .amv{position:relative;line-height:2;max-height:220px;min-height:48px;overflow:auto}
 .mvb{border:0;background:transparent;padding:2px 6px;border-radius:6px;font-weight:600;color:inherit;cursor:pointer}.mvb:hover{background:var(--ln)}.mvb.on{background:var(--ac);color:#fff}
 #abd-b{flex:none}#abd-0:disabled,#abd-1:disabled,#abd-2:disabled,#abd-3:disabled{opacity:.4;cursor:default}
+
+/* Statistiques : présentation modernisée */
+#sx .stat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+#sx .stat-panel{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 4px 18px #00000008}
+#sx .stat-panel h3{margin:0 0 10px;font-size:1rem}
+#sx .elo-summary{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+#sx .elo-current{font-size:2rem;font-weight:800;letter-spacing:-.04em;color:var(--ac);line-height:1.15}
+#sx .elo-delta{font-weight:700;font-size:.92rem}
+#sx .elo-chart{width:100%;display:block;overflow:visible}
+#sx .elo-chart text{font:11px system-ui;fill:var(--mut)}
+#sx .elo-chart .gridline{stroke:var(--ln);stroke-dasharray:3 5;stroke-width:1}
+#sx .elo-chart .elo-area{fill:var(--ac);opacity:.12}
+#sx .elo-chart .elo-line{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#sx .elo-chart .elo-dot{fill:var(--card);stroke:var(--ac);stroke-width:2}
+#sx .elo-chart .elo-dot.last{fill:var(--ac);stroke:var(--card);stroke-width:3}
+#sx .stat-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:10px 0}
+#sx .stat-kpi{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;min-width:0}
+#sx .stat-kpi b{display:block;font-size:1.45rem;letter-spacing:-.03em}
+#sx .stat-kpi span{color:var(--mut);font-size:.8rem}
+#sx .stat-bars{display:grid;gap:11px}
+#sx .stat-bar-head{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:4px}
+#sx .stat-bar-track{height:9px;border-radius:20px;background:var(--ln);overflow:hidden}
+#sx .stat-bar-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--ac),#78b99a)}
+#sx .stat-insight{background:var(--bg);border:1px solid var(--ln);border-radius:11px;padding:11px;margin:7px 0;font-size:.9rem}
+#sx .stat-insight strong{color:var(--ac)}
+@media(max-width:520px){#sx .stat-panel{padding:11px}#sx .elo-current{font-size:1.7rem}#sx .elo-chart text{font-size:10px}}
+
 </style></head><body><main>
 <div class="top"><h1>♞ Coach d’échecs</h1><div class="btns"><button id="upb" class="ib" type="button" title="Dernières mises à jour" aria-label="Dernières mises à jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="upn" class="nb" hidden></span></button><button id="stb" class="ib" type="button" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div><div id="pf" class="box" style="display:flex;gap:10px;align-items:center"></div><nav id="tabs"></nav>
 <section id="t-play"><div class="row"><div style="display:flex;gap:6px;flex:none"><div class="eb" title="Barre d’évaluation (Stockfish) : plus la partie blanche est grande, plus les Blancs sont mieux. +1,0 ≈ un pion d’avance ; M3 = mat en 3 coups ; au-delà de ±5 la barre est presque pleine."><i id="ef"></i><span id="el" class="lb"></span></div><div id="b1" class="bd"></div></div>
@@ -428,8 +455,8 @@ function rkUI(){const R0=RK(),on=!!(P.rk&&!P.rk.done);let t="🏆 Classement : "
 if(on){const k=P.rk,dl=x=>{const y=eloN(k.pe,k.ce,x)-k.pe;return(y>0?"+":"")+y};t+=" — partie classée contre le coach (≈ Elo "+k.ce+") : victoire "+dl(1)+", nulle "+dl(.5)+", défaite "+dl(0)+". Aides désactivées."}
 if(!on&&$("lvl").value=="a")t+=" — coach adaptatif ≈ Elo "+(P.ce||R0.elo);$("rki").textContent=t;for(const id of["un","hi","cc","col","rkc","lvl","nw"])$(id).disabled=on;$("rkg").hidden=!on;$("ev").style.visibility=on?"hidden":"";document.querySelector("#t-play .eb").style.display=on?"none":"";if(on)$("adv").hidden=true}
 function endRanked(S){const k=P.rk;if(!k||k.done)return;if(S==null){const g=P.g;S=g.in_checkmate()?((g.turn()=="w"?"b":"w")==me?1:0):.5}k.done=true;const R0=RK(),ne=eloN(k.pe,k.ce,S);R0.elo=ne;R0.pend=null;if(S==1)R0.v++;else if(S==0)R0.d++;else R0.n++;
-R0.hist.unshift({d:new Date().toISOString().slice(0,10),ce:k.ce,pe:k.pe,S,ne});R0.hist.length=Math.min(R0.hist.length,30);save();
-$("rkr").textContent=(S==1?"🏆 Victoire !":S==0?"Défaite.":"Partie nulle.")+" Elo "+k.pe+" → "+ne+" ("+(ne-k.pe>=0?"+":"")+(ne-k.pe)+") · espérance de gain "+Math.round(eloE(k.pe,k.ce)*100)+" %.";rkUI();liveEval()}
+R0.hist.unshift({d:new Date().toISOString().slice(0,10),ce:k.ce,pe:k.pe,S,ne});R0.hist.length=Math.min(R0.hist.length,500);save();
+$("rkr").textContent=(S==1?"🏆 Victoire !":S==0?"Défaite.":"Partie nulle.")+" Elo "+k.pe+" → "+ne+" ("+(ne-k.pe>=0?"+":"")+(ne-k.pe)+") · espérance de gain "+Math.round(eloE(k.pe,k.ce)*100)+" %.";rkUI();stats();liveEval()}
 $("rkg").onclick=()=>{if(P.rk&&!P.rk.done){gen++;P.lock=true;endRanked(0);sayEnd(0);$("st").textContent="Vous avez abandonné."}};
 function refreshAll(){applyBoard(M.bt);applyTheme();games();lessons();stats();olist();zpts();zlist();rkUI();chat();pfUI();$("ps").value=M.pseudo||"";if(M.note){$("rkr").textContent=M.note}}
 function newGame(){gen++;me=$("col").value;P.rk=null;if($("rkc").checked){const R0=RK(),ce=R0.elo+Math.floor(Math.random()*101)-50;P.rk={pe:R0.elo,ce,done:false};R0.pend={pe:R0.elo,ce,col:me};save()}$("rkr").textContent="";P.ce=RK().elo+Math.floor(Math.random()*101)-50;P.said=0;say(CO().hello);P.set();P.flip=me=="b";P.g.header("Event","Partie contre le coach","White",me=="w"?"Moi":"Coach","Black",me=="w"?"Coach":"Moi","Date",new Date().toISOString().slice(0,10).replace(/-/g,"."));P.draw();P.lock=false;$("adv").hidden=true;P.cp=0;P.mt=0;P.over=null;barP();rkUI();after()}
@@ -635,19 +662,63 @@ if(m){Zb.hint=[m.from,m.to];Zb.draw();zmsg("Solution : "+m.san+" (aucun point po
 function sub(k){for(const x of["a","o","p"]){$("les-"+x).hidden=k!=x;$("s"+x).classList.toggle("on",k==x)}if(k=="o")olist();if(k=="p"){zpts();zlist()}}
 $("sa").onclick=()=>sub("a");$("so").onclick=()=>sub("o");$("sp").onclick=()=>sub("p");
 /* ---------- Statistiques ---------- */
-function stats(){const T=agg(),el=$("sx");if(!T.n){el.innerHTML="<div class=box>Analysez au moins une partie pour voir vos statistiques.</div>";return}
-const ac=T.l/T.n,pc=v=>(100*v/T.n).toFixed(1)+" %",ph=Object.entries(T.ph).filter(e=>e[1][0]>=5).map(([k,v])=>({k,a:v[1]/v[0]})).sort((a,b)=>a.a-b.a),tg=Object.entries(T.tags).map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]),S=[],W=[];
+function stats(){
+const T=agg(),el=$("sx"),R0=RK(),hist=(R0.hist||[]).slice().reverse();
+const fmtDate=d=>{if(!d)return"";const x=new Date(d+"T12:00:00");return isNaN(x)?d:x.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"2-digit"})};
+const current=R0.elo,first=hist.length?hist[0].pe:current,delta=current-first;
+let chart="";
+if(hist.length){
+ const vals=[hist[0].pe,...hist.map(x=>x.ne)],dates=[null,...hist.map(x=>x.d)];
+ const W=760,H=250,L=54,R=18,TOP=18,BOT=34,iw=W-L-R,ih=H-TOP-BOT;
+ let lo=Math.floor((Math.min(...vals)-40)/50)*50,hi=Math.ceil((Math.max(...vals)+40)/50)*50;
+ if(hi-lo<100){lo-=50;hi+=50}
+ const x=i=>L+(vals.length<2?iw/2:i*iw/(vals.length-1));
+ const y=v=>TOP+(hi-v)/(hi-lo)*ih;
+ const pts=vals.map((v,i)=>[x(i),y(v)]);
+ const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+ const area=line+` L ${x(vals.length-1)},${TOP+ih} L ${x(0)},${TOP+ih} Z`;
+ const ticks=[0,1,2,3,4].map(i=>{const v=lo+(hi-lo)*i/4,yy=y(v);return `<line class="gridline" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${Math.round(v)}</text>`}).join("");
+ const labels=[0,Math.floor((vals.length-1)/2),vals.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?"start":i===vals.length-1?"end":"middle"}">${i===0?(hist[0].d?fmtDate(hist[0].d):"Départ"):fmtDate(dates[i]||hist[0].d)}</text>`).join("");
+ const dots=pts.map((p,i)=>`<circle class="elo-dot${i===pts.length-1?" last":""}" cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?5:3.5}"><title>${i===0?"Départ":fmtDate(dates[i])} : ${vals[i]} Elo</title></circle>`).join("");
+ chart=`<svg class="elo-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progression du classement Elo au fil des parties classées">${ticks}<path class="elo-area" d="${area}"/><path class="elo-line" d="${line}"/>${dots}${labels}</svg>`;
+}else{
+ chart=`<div class="stat-insight">Votre courbe apparaîtra après votre première partie classée contre le coach. Activez <b>Mode classé</b> avant de lancer une partie.</div>`;
+}
+const eloPanel=`<div class="stat-panel"><div class="stat-head"><div><h3>♟ Progression Elo · parties classées contre le coach</h3><div class="elo-summary"><span class="elo-current">${current}</span><span class="mut">Elo actuel</span>${hist.length?`<span class="elo-delta" style="color:${delta>=0?"var(--ac)":"#d65b5b"}">${delta>=0?"+":""}${delta} depuis la première partie</span>`:""}</div></div><div class="mut">${hist.length} partie(s) classée(s)</div></div>${chart}<div class="mut">Chaque point correspond au classement après une partie terminée. Survolez un point pour voir la date et l’Elo.</div></div>`;
+if(!T.n){
+ el.innerHTML=eloPanel+`<div class="stat-panel"><h3>Statistiques d’analyse</h3><p class="mut">Analysez au moins une partie PGN avec Stockfish pour afficher vos statistiques de précision, d’erreurs et de phases de jeu.</p></div>`;
+ return;
+}
+const ac=T.l/T.n,pc=v=>(100*v/T.n).toFixed(1)+" %";
+const ph=Object.entries(T.ph).filter(e=>e[1][0]>=5).map(([k,v])=>({k,a:v[1]/v[0]})).sort((a,b)=>a.a-b.a);
+const tg=Object.entries(T.tags).map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]),S=[],W=[];
 if(ph.length>1){const w=ph[ph.length-1];S.push("Meilleure phase : "+PH[ph[0].k]+" (≈ "+Math.round(ph[0].a)+" cp perdus par coup)");W.push("Phase la plus fragile : "+PH[w.k]+" (≈ "+Math.round(w.a)+" cp par coup)")}
 tg.slice(0,2).forEach(([k,n])=>W.push(k+" : "+n+" erreur(s) grave(s)"));
 if(T.n>=30)Object.keys(LT).filter(k=>!T.tags[k]).forEach(k=>S.push("Aucune erreur grave de type « "+k+" »"));
 if(T.c[2]/T.n<.01)S.push("Très peu de gaffes ("+pc(T.c[2])+" des coups)");if(ac<60)S.push("Précision globale solide ("+Math.round(ac)+" cp/coup)");
 if(!S.length)S.push("Analysez davantage de parties pour faire émerger vos points forts.");if(!W.length)W.push("Aucune faiblesse marquée pour l’instant.");
-const bar=(a,v,mx,t)=>`<div>${a} <span class=mut>${t}</span></div><div class=bar><i style="width:${Math.min(100,100*v/mx)}%"></i></div>`;
-el.innerHTML=`<div class=s><div class=box><b>${T.g}</b>parties</div><div class=box><b>${T.n}</b>coups analysés</div><div class=box><b>${Math.round(ac)}</b>cp perdus / coup</div><div class=box><b>${T.rec.join(" / ")}</b>V / N / D</div></div>
-<div class=s><div class=box><b>${pc(T.c[0])}</b>imprécisions</div><div class=box><b>${pc(T.c[1])}</b>erreurs</div><div class=box><b>${pc(T.c[2])}</b>gaffes</div></div>
-<div class=cols><div class=box><h3>💪 Points forts</h3>${S.map(s=>"<p>• "+esc(s)+"</p>").join("")}</div><div class=box><h3>🎯 Points faibles</h3>${W.map(s=>"<p>• "+esc(s)+"</p>").join("")}</div></div>
-<div class=cols><div class=box><h3>Perte moyenne par phase</h3>${Object.keys(PH).map(k=>T.ph[k][0]?bar(PH[k],T.ph[k][1]/T.ph[k][0],150,Math.round(T.ph[k][1]/T.ph[k][0])+" cp"):"").join("")}</div>
-<div class=box><h3>Types d’erreurs graves</h3>${tg.map(([k,n])=>bar(esc(k),n,tg[0][1],n)).join("")||"<p class=mut>Aucune erreur grave détectée.</p>"}</div></div>`}
+const bar=(a,v,mx,t)=>`<div><div class="stat-bar-head"><span>${a}</span><b>${t}</b></div><div class="stat-bar-track"><i style="width:${Math.max(0,Math.min(100,100*v/(mx||1)))}%"></i></div></div>`;
+el.innerHTML=eloPanel+`
+<div class="stat-kpis">
+ <div class="stat-kpi"><b>${T.g}</b><span>Parties analysées</span></div>
+ <div class="stat-kpi"><b>${T.n}</b><span>Coups analysés</span></div>
+ <div class="stat-kpi"><b>${Math.round(ac)}</b><span>Centipions perdus / coup</span></div>
+ <div class="stat-kpi"><b>${T.rec.join(" / ")}</b><span>Victoires / nulles / défaites</span></div>
+</div>
+<div class="stat-kpis">
+ <div class="stat-kpi"><b>${pc(T.c[0])}</b><span>Imprécisions</span></div>
+ <div class="stat-kpi"><b>${pc(T.c[1])}</b><span>Erreurs</span></div>
+ <div class="stat-kpi"><b>${pc(T.c[2])}</b><span>Gaffes</span></div>
+</div>
+<div class="cols">
+ <div class="stat-panel"><h3>💪 Points forts</h3>${S.map(s=>`<div class="stat-insight">✓ ${esc(s)}</div>`).join("")}</div>
+ <div class="stat-panel"><h3>🎯 Points faibles</h3>${W.map(s=>`<div class="stat-insight">• ${esc(s)}</div>`).join("")}</div>
+</div>
+<div class="cols">
+ <div class="stat-panel"><h3>Perte moyenne par phase</h3><div class="stat-bars">${Object.keys(PH).map(k=>T.ph[k][0]?bar(PH[k],T.ph[k][1]/T.ph[k][0],150,Math.round(T.ph[k][1]/T.ph[k][0])+" cp"):"").join("")}</div></div>
+ <div class="stat-panel"><h3>Types d’erreurs graves</h3><div class="stat-bars">${tg.map(([k,n])=>bar(esc(k),n,tg[0][1],n+" erreur(s)")).join("")||"<p class=mut>Aucune erreur grave détectée.</p>"}</div></div>
+</div>`;
+}
 /* ---------- Coach Claude ---------- */
 let SM=null;
 function ctx(){const T=agg();return `${pv()} Profil du joueur (${T.g} parties analysées avec Stockfish) : perte moyenne ${T.n?Math.round(T.l/T.n):"?"} cp/coup ; imprécisions ${T.c[0]}, erreurs ${T.c[1]}, gaffes ${T.c[2]} ; perte par phase (o=ouverture, m=milieu, f=finale) : ${["o","m","f"].map(p=>p+"="+(T.ph[p][0]?Math.round(T.ph[p][1]/T.ph[p][0]):"?")).join(", ")} ; thèmes : ${Object.entries(T.tags).map(([k,v])=>k+" ("+v.length+")").join(", ")||"aucun"}. Erreurs marquantes (FEN | coup joué | meilleur coup) : ${T.errs.slice().sort((a,b)=>b.l-a.l).slice(0,6).map(e=>e.f+" | "+e.pl+" | "+e.bs).join(" ; ")||"aucune"}.`}
