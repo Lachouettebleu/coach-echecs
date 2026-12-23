@@ -81,6 +81,196 @@ button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:v
 .eln b{flex:none;min-width:56px;text-align:center;border-radius:6px;padding:1px 6px;font-size:.85rem;border:1px solid var(--ln)}.eln b.pw{background:#fff;color:#222}.eln b.pb{background:#262626;color:#fff}
 .eln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
 .mvb.th{border:1px solid var(--ln);margin:2px 2px 2px 0}
+
+/* ===== Refonte visuelle Chesscoach — couche de présentation ===== */
+:root{
+  color-scheme:light;
+  --bg:#f4f6f5;
+  --fg:#17231e;
+  --card:#ffffff;
+  --mut:#596b62;
+  --ac:#16734b;
+  --ln:#dce5df;
+  --lk:#1767a6;
+  --surface-2:#edf3ef;
+  --shadow-sm:0 2px 8px rgba(20,45,32,.045);
+  --shadow-md:0 10px 28px rgba(20,45,32,.075);
+  --shadow-lg:0 24px 70px rgba(10,25,17,.22);
+  --focus:0 0 0 3px rgba(22,115,75,.22);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111a16;
+  --fg:#e8f1eb;
+  --card:#1b2821;
+  --mut:#a7b8ad;
+  --ac:#54c58b;
+  --ln:#34463b;
+  --lk:#8bc5f3;
+  --surface-2:#24342b;
+  --shadow-sm:0 2px 9px rgba(0,0,0,.18);
+  --shadow-md:0 12px 30px rgba(0,0,0,.24);
+  --shadow-lg:0 24px 70px rgba(0,0,0,.48);
+  --focus:0 0 0 3px rgba(84,197,139,.24);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111a16;--fg:#e8f1eb;--card:#1b2821;--mut:#a7b8ad;
+    --ac:#54c58b;--ln:#34463b;--lk:#8bc5f3;--surface-2:#24342b;
+    --shadow-sm:0 2px 9px rgba(0,0,0,.18);
+    --shadow-md:0 12px 30px rgba(0,0,0,.24);
+    --shadow-lg:0 24px 70px rgba(0,0,0,.48);
+    --focus:0 0 0 3px rgba(84,197,139,.24);
+  }
+}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+  min-width:320px;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(22,115,75,.055),transparent 48%),
+    var(--bg);
+  color:var(--fg);font:15px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background-color .2s ease,color .2s ease;
+}
+main{width:min(100%,1120px);margin:0 auto;padding:clamp(12px,2.4vw,28px);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+h1{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:760;letter-spacing:-.045em;line-height:1.2}
+h3{font-size:1.04rem;font-weight:720;letter-spacing:-.02em;margin:.45rem 0 .7rem}
+p{margin:.55rem 0}
+.top{gap:14px;margin:2px 0 18px}
+.top h1{display:flex;align-items:center;gap:10px}
+.top h1:first-letter{color:var(--ac)}
+.top .btns{gap:9px}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-sm)}
+.ib:hover{background:var(--surface-2);transform:translateY(-1px)}
+.ib:active{transform:translateY(0)}
+#pf{min-height:72px!important;margin:0 0 18px!important;padding:14px 16px!important;border-radius:18px!important;background:var(--card);border:1px solid var(--ln);box-shadow:var(--shadow-sm)}
+nav#tabs{
+  position:relative;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;
+  margin:0 0 20px;padding:5px;border:1px solid var(--ln);border-radius:16px;
+  background:var(--surface-2);scrollbar-width:thin;scrollbar-color:var(--ln) transparent;
+}
+nav#tabs button{
+  flex:1 0 auto;min-height:42px;padding:8px 14px;border:1px solid transparent;
+  border-radius:12px;background:transparent;color:var(--mut);font-weight:650;
+  white-space:nowrap;box-shadow:none;
+}
+nav#tabs button:hover{background:var(--card);color:var(--fg);border-color:var(--ln)}
+nav#tabs button.on{background:var(--card);color:var(--ac);border-color:var(--ln);box-shadow:var(--shadow-sm)}
+button,select,input,textarea{
+  min-height:40px;border:1px solid var(--ln);border-radius:11px;
+  background:var(--card);color:var(--fg);padding:8px 12px;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+button{font-weight:620;letter-spacing:-.01em;box-shadow:var(--shadow-sm)}
+button:hover:not(:disabled){border-color:var(--ac);background:var(--surface-2);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0);box-shadow:none}
+button.on,.btns button.on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 3px 10px rgba(22,115,75,.18)}
+:root[data-theme="dark"] button.on{color:#102219}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.on{color:#102219}}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--focus);border-color:var(--ac)}
+input[type="checkbox"]{accent-color:var(--ac);width:18px;height:18px;min-height:18px;vertical-align:-3px}
+input[type="file"]{max-width:100%;padding:6px}
+select{max-width:100%;cursor:pointer}
+textarea{min-height:130px;line-height:1.55;resize:vertical}
+label{color:var(--fg);font-weight:570}
+.row{gap:18px}
+.side{gap:11px;min-width:260px}
+.btns{gap:8px;align-items:center}
+.box{
+  margin:8px 0;padding:15px 16px;border:1px solid var(--ln);border-radius:16px;
+  background:var(--card);box-shadow:var(--shadow-sm);
+}
+.mut{color:var(--mut)}
+.cols{gap:16px}
+.s .box{min-width:110px}
+.bar{height:9px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{border-radius:99px}
+.msg{line-height:1.65}
+a,a:visited{color:var(--lk);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ac)}
+#svb{margin-top:22px;padding:13px 15px}
+#sv{font-weight:650}
+#eng{margin-top:18px}
+.ov{align-items:center;padding:clamp(12px,3vw,28px);backdrop-filter:blur(7px);background:rgba(5,14,9,.62)}
+.ovc{max-width:720px;padding:20px;border-radius:20px;background:var(--bg);border-color:var(--ln);box-shadow:var(--shadow-lg)}
+.sth{margin:-20px -20px 14px;padding:17px 20px 10px;border-radius:20px 20px 0 0}
+.stn{gap:7px}
+.stn button{min-height:40px;border-radius:11px}
+.stf{margin:14px -20px -20px;padding:12px 20px;border-radius:0 0 20px 20px;background:var(--bg)}
+.cc{border-radius:13px;padding:11px;background:var(--card);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.cc:hover{transform:translateY(-1px);border-color:var(--ac)}
+.cc.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 20%,transparent) inset}
+.cg{gap:10px}
+.up{padding:12px 4px}
+.eln{padding:7px 8px;border-radius:9px}
+.eln:hover{background:var(--surface-2)}
+.mvb{min-height:30px}
+.mvb:hover{background:var(--surface-2)}
+.mvb.on{background:var(--ac);color:#fff}
+#tst{border:1px solid var(--ln);box-shadow:var(--shadow-md);border-radius:13px}
+.pal,.pvb{border-radius:10px}
+.dt{border-top:1px solid var(--ln);padding-top:8px}
+.dt summary{padding:8px 2px}
+progress{accent-color:var(--ac)}
+/* Le plateau conserve ses variables de cases/pièces et ses sélecteurs de thèmes. */
+.bd,.eb{--bs:min(88vw,480px)}
+.bd{touch-action:none;box-shadow:var(--shadow-md);flex:none}
+.eb{border-radius:7px;box-shadow:var(--shadow-sm)}
+/* Les fenêtres de jeu restent utilisables en largeur étroite. */
+#t-play>.row,#t-rev .row,#t-abd .row,#les-a .row,#les-p .row,#les-o .row{align-items:flex-start}
+#t-play .side,#t-rev .side,#t-abd .side{min-width:0;flex:1 1 270px}
+#t-play .row>div:first-child,#t-rev .row>div:first-child,#t-abd .row>div:first-child{max-width:100%}
+#t-play .btns label,#t-abd .btns label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+#t-play .btns select,#t-abd .btns select{max-width:100%}
+#t-ana .box{padding:17px}
+#t-ana textarea{display:block}
+#t-coa #ch{display:flex;flex-direction:column;gap:10px}
+#t-coa #ch .msg{max-width:90%;padding:12px 14px;border:1px solid var(--ln);border-radius:15px;background:var(--card)}
+#t-coa #ch .u{align-self:flex-end;background:var(--surface-2)!important}
+@media(min-width:760px){
+  main{padding-top:26px}
+  nav#tabs{overflow:visible}
+  #t-play .side,#t-rev .side,#t-abd .side{flex-basis:300px}
+}
+@media(max-width:759px){
+  main{padding:12px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .row{gap:13px}
+  .side{min-width:0;width:100%}
+  #t-play .row,#t-rev .row,#t-abd .row,#les-a .row,#les-p .row,#les-o .row{flex-direction:column}
+  #t-play .row>div:first-child,#t-rev .row>div:first-child,#t-abd .row>div:first-child{align-self:center}
+  #t-play .side,#t-rev .side,#t-abd .side{width:100%;flex:1 1 auto}
+  .bd,.eb{--bs:min(calc(100vw - 66px),480px)}
+  .box{padding:13px;border-radius:14px}
+  .ovc{padding:16px}
+  .sth{margin:-16px -16px 12px;padding:13px 16px 9px}
+  .stf{margin:12px -16px -16px;padding:10px 16px}
+  .stn{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .stn button{flex:1 0 auto}
+  #svb{align-items:flex-start}
+}
+@media(max-width:420px){
+  main{padding-left:10px;padding-right:10px}
+  .top{margin-bottom:13px}
+  #pf{padding:11px 12px!important}
+  nav#tabs{margin-bottom:14px}
+  nav#tabs button{padding:7px 11px;font-size:.88rem}
+  .btns{gap:6px}
+  .btns button{padding:8px 10px}
+  .bd,.eb{--bs:min(calc(100vw - 58px),480px)}
+  .ov{padding:8px}
+  .ovc{padding:13px;border-radius:16px}
+  .sth{margin:-13px -13px 10px;padding:12px 13px 8px}
+  .stf{margin:10px -13px -13px;padding:9px 13px}
+  #svb{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
 </style></head><body><main>
 <div class="top"><h1>♞ Coach d’échecs</h1><div class="btns"><button id="upb" class="ib" type="button" title="Dernières mises à jour" aria-label="Dernières mises à jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span id="upn" class="nb" hidden></span></button><button id="stb" class="ib" type="button" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div><div id="pf" class="box" style="display:flex;gap:10px;align-items:center"></div><nav id="tabs"></nav>
 <section id="t-play"><div class="row"><div style="display:flex;gap:6px;flex:none"><div class="eb" title="Barre d’évaluation (Stockfish) : plus la partie blanche est grande, plus les Blancs sont mieux. +1,0 ≈ un pion d’avance ; M3 = mat en 3 coups ; au-delà de ±5 la barre est presque pleine."><i id="ef"></i><span id="el" class="lb"></span></div><div id="b1" class="bd"></div></div>
